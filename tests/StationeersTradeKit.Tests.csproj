@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TestKitStationeersNetworking>true</TestKitStationeersNetworking>
+	</PropertyGroup>
+
+	<Import Project="../../stationeers-testkit/StationeersTestKit.props" />
+
+	<ItemGroup>
+		<Compile Include="../../stationeers-modkit/src/Compat/SoftModCompat.cs" Link="ModKit/SoftModCompat.cs" />
+		<Compile Include="../../stationeers-modkit/src/Core/NetworkRoles.cs" Link="ModKit/NetworkRoles.cs" />
+		<Compile Include="../../stationeers-modkit/src/Core/ThingLifetime.cs" Link="ModKit/ThingLifetime.cs" />
+		<Compile Include="../../stationeers-modkit/src/Core/ThingLifetime.Pure.cs" Link="ModKit/ThingLifetime.Pure.cs" />
+		<Compile Include="../../stationeers-modkit/src/Storage/BinaryIoHelper.cs" Link="ModKit/BinaryIoHelper.cs" />
+		<Compile Include="../../stationeers-modkit/src/Storage/ThingByteSettingStore.cs" Link="ModKit/ThingByteSettingStore.cs" />
+		<Compile Include="../../stationeers-modkit/src/Storage/ThingStatePersistence.cs" Link="ModKit/ThingStatePersistence.cs" />
+		<Compile Include="../../stationeers-modkit/src/Storage/ThingStateStore.Pure.cs" Link="ModKit/ThingStateStore.Pure.cs" />
+		<Compile Include="../src/Traders/TraderPurchaseGateEvaluator.cs" Link="TradeKit/TraderPurchaseGateEvaluator.cs" />
+		<Compile Include="../src/Firmware/DiegeticFirmwareUploadBridge.cs" Link="TradeKit/DiegeticFirmwareUploadBridge.cs" />
+		<Compile Include="../src/Firmware/FabricatorFirmwareTracker.cs" Link="TradeKit/FabricatorFirmwareTracker.cs" />
+		<Compile Include="../src/Firmware/FabricatorFlashMessageBase.cs" Link="TradeKit/FabricatorFlashMessageBase.cs" />
+	</ItemGroup>
+</Project>

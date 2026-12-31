@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Firmware | Stationeers Trade Kit</title>
+	<meta name="description" content="API reference for Firmware in Stationeers Trade Kit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Trade Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./firmware.html" aria-current="page">Firmware</a></li>
+					<li><a href="./traders.html">Traders</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#diegetic-firmware-upload-bridge">DiegeticFirmwareUploadBridge</a></li>
+				<li><a href="#fabricator-firmware-helper">FabricatorFirmwareHelper</a></li>
+				<li><a href="#fabricator-firmware-patch-binding">FabricatorFirmwarePatchBinding&lt;TFabricator&gt;</a></li>
+				<li><a href="#fabricator-firmware-patch-registrar">FabricatorFirmwarePatchRegistrar</a></li>
+				<li><a href="#fabricator-firmware-tracker">FabricatorFirmwareTracker&lt;TFabricator&gt;</a></li>
+				<li><a href="#fabricator-flash-message-base">FabricatorFlashMessageBase&lt;TFabricator&gt;</a></li>
+				<li><a href="#firmware-disk-match-delegate">FirmwareDiskMatchDelegate</a></li>
+				<li><a href="#firmware-disk-prefab-helper">FirmwareDiskPrefabHelper</a></li>
+				<li><a href="#held-disk-fabricator-flash-message-base">HeldDiskFabricatorFlashMessageBase&lt;TFabricator&gt;</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Firmware</h1>
+				<p class="lead">Public API types in Firmware (9 types).</p>
+			</section>
+			<section>
+				<h2 id="diegetic-firmware-upload-bridge"><code>DiegeticFirmwareUploadBridge</code></h2>
+				<p class="decl">public static class DiegeticFirmwareUploadBridge &middot; Stationeers.TradeKit &middot; src/Firmware/DiegeticFirmwareUploadBridge.cs</p>
+				<p>Soft-dependency reflection bridge to <code>DelightfulDiegetics.Api.DiegeticFabricatorApi</code> for triggering clean Verified or glitchy Unverified firmware-upload monitor overlays.</p>
+				<div tabindex="0" role="region" aria-labelledby="diegetic-firmware-upload-bridge-members" class="table-wrapper">
+					<table>
+						<caption id="diegetic-firmware-upload-bridge-members">DiegeticFirmwareUploadBridge Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryTrigger( SimpleFabricatorBase fabricator, float durationSeconds, string title, bool verified, Action onCompleted, Action&lt;string&gt; logWarning = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Triggers the diegetic firmware upload overlay if Delightful Diegetics is loaded.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Shutdown()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Disposes the assembly probe on plugin shutdown.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="fabricator-firmware-helper"><code>FabricatorFirmwareHelper</code></h2>
+				<p class="decl">public static class FabricatorFirmwareHelper &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFirmwareTracker.cs</p>
+				<p>Shared recipe-filtering and flash-interaction helpers for firmware-gated fabricators.</p>
+				<div tabindex="0" role="region" aria-labelledby="fabricator-firmware-helper-members" class="table-wrapper">
+					<table>
+						<caption id="fabricator-firmware-helper-members">FabricatorFirmwareHelper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void FilterRecipes(List&lt;DynamicThing&gt; list, Func&lt;DynamicThing, bool&gt; predicate)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes recipes matching <code>predicate</code> in place from a fabricator&#39;s valid recipe list.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Thing.DelayedActionInstance BuildFlashAction( SimpleFabricatorBase fabricator, string actionMessage, string powerPrompt, bool isUnlocked, bool isFlashing, bool doAction, Action onExecute, Func&lt;bool&gt; isAuthorised = null, string deniedMessage = &quot;Access Denied&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Validates power, optional access permission, and firmware state on <code>fabricator</code> before returning a <code>Thing.DelayedActionInstance</code> and invoking <code>onExecute</code> when <code>doAction</code> is <code>true</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="fabricator-firmware-patch-binding"><code>FabricatorFirmwarePatchBinding&lt;TFabricator&gt;</code></h2>
+				<p class="decl">public sealed class FabricatorFirmwarePatchBinding&lt;TFabricator&gt; : IFabricatorFirmwareBinding where TFabricator : SimpleFabricatorBase &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFirmwarePatchRegistrar.cs</p>
+				<p>Declarative firmware-gating binding for a concrete <code>SimpleFabricatorBase</code> subclass.</p>
+				<div tabindex="0" role="region" aria-labelledby="fabricator-firmware-patch-binding-members" class="table-wrapper">
+					<table>
+						<caption id="fabricator-firmware-patch-binding-members">FabricatorFirmwarePatchBinding&lt;TFabricator&gt; Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; IsActive { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional dynamic predicate gating whether this binding is active (defaults to <code>true</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public FabricatorFirmwareTracker&lt;TFabricator&gt; Tracker { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Per-fabricator firmware unlock and flash tracker.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;TFabricator, List&lt;DynamicThing&gt;&gt; GetValidRecipes { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Returns the mutable valid recipe list on a fabricator instance (e.g. <code>f =&gt; f._validDynamicThings</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;DynamicThing, bool&gt; IsGatedRecipe { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Predicate matching recipes that should remain hidden while locked.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public FirmwareDiskMatchDelegate TryMatchDisk { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Matches held firmware disk items to an interaction label and verified flag.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string PowerPrompt { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Prompt shown when the fabricator is switched off or unpowered.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;TFabricator, DynamicThing, bool&gt; IsAuthorised { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional authorisation check evaluated before flashing (e.g. MkII device locks).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;TFabricator, bool&gt; OnRequestFlash { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Callback invoked when the player completes the flash interaction.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="fabricator-firmware-patch-registrar"><code>FabricatorFirmwarePatchRegistrar</code></h2>
+				<p class="decl">public static class FabricatorFirmwarePatchRegistrar &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFirmwarePatchRegistrar.cs</p>
+				<p>Shared Harmony patch registrar for firmware-gated fabricators, installing shared <code>Thing</code> and <code>SimpleFabricatorBase</code> hooks once per mod and per-subclass <code>RefreshDynamicThings</code> hooks.</p>
+				<div tabindex="0" role="region" aria-labelledby="fabricator-firmware-patch-registrar-members" class="table-wrapper">
+					<table>
+						<caption id="fabricator-firmware-patch-registrar-members">FabricatorFirmwarePatchRegistrar Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void Register&lt;TFabricator&gt;( FabricatorFirmwarePatchBinding&lt;TFabricator&gt; binding, Harmony harmony, ModLifecycle lifecycle = null ) where TFabricator : SimpleFabricatorBase</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers <code>binding</code> and installs any required Harmony hooks on <code>harmony</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Shutdown()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears registered bindings on plugin teardown (Harmony unpatching is owned by the mod&#39;s Harmony instance).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="fabricator-firmware-tracker"><code>FabricatorFirmwareTracker&lt;TFabricator&gt;</code></h2>
+				<p class="decl">public sealed class FabricatorFirmwareTracker&lt;TFabricator&gt; where TFabricator : SimpleFabricatorBase &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFirmwareTracker.cs</p>
+				<p>Tracks per-fabricator firmware unlock state, active flash sequences (with optional Delightful Diegetics monitor overlay), <code>ThingSaveData.States</code> persistence, and multiplayer join snapshots for a <code>SimpleFabricatorBase</code> type.</p>
+				<div tabindex="0" role="region" aria-labelledby="fabricator-firmware-tracker-members" class="table-wrapper">
+					<table>
+						<caption id="fabricator-firmware-tracker-members">FabricatorFirmwareTracker&lt;TFabricator&gt; Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public FabricatorFirmwareTracker(string statePrefix)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a firmware unlock tracker backed by <code>statePrefix</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsUnlocked(long fabricatorId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> if <code>fabricatorId</code> has firmware installed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsFlashing(long fabricatorId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> if <code>fabricatorId</code> is currently mid-flash.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void RequestFlash(TFabricator fabricator, Action&lt;TFabricator&gt; startOnHost, Action&lt;TFabricator&gt; sendToHost)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Requests a firmware flash on <code>fabricator</code>: starts authoritatively on the simulation host (running <code>startOnHost</code>) or dispatches <code>sendToHost</code> from a multiplayer client without optimistic local unlocking.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void StartFlash( TFabricator fabricator, float durationSeconds, string title, bool verified, Action onBroadcast = null, Action&lt;TFabricator&gt; onUnlocked = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Starts a firmware flash sequence on <code>fabricator</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void MarkUnlocked(TFabricator fabricator)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Marks <code>fabricator</code> unlocked immediately and refreshes its recipes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetPendingUnlock(long fabricatorId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Records a pending unlock received before the fabricator finished spawning.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void WriteToSaveData(TFabricator fabricator, ThingSaveData savedData)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Writes unlock state into <code>savedData</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ReadFromSaveData(TFabricator fabricator, ThingSaveData saveData)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Reads unlock state from <code>saveData</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ApplyRestoredUnlock(TFabricator fabricator)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Refreshes recipes on <code>fabricator</code> if it already has a restored unlock.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Remove(long fabricatorId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes tracked state for a destroyed fabricator.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SerializeJoinSnapshot(RocketBinaryWriter writer)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Serialises unlocked fabricator IDs into the multiplayer join stream.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool DeserializeJoinSnapshot(RocketBinaryReader reader)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Deserialises unlocked fabricator IDs from the multiplayer join stream, hydrating any already-spawned fabricators.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ClearSessionState()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears all per-world unlock and flashing state on <code>WorldManager.ClearWorld</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="fabricator-flash-message-base"><code>FabricatorFlashMessageBase&lt;TFabricator&gt;</code></h2>
+				<p class="decl">public abstract class FabricatorFlashMessageBase&lt;TFabricator&gt; : INetworkMessage where TFabricator : SimpleFabricatorBase &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFlashMessageBase.cs</p>
+				<p>Shared <code>INetworkMessage</code> base for firmware flash synchronisation on a <code>SimpleFabricatorBase</code>, preserving optional <code>Verified</code> wire framing, client pending-unlock recording, and server-side power + validation gating.</p>
+				<div tabindex="0" role="region" aria-labelledby="fabricator-flash-message-base-members" class="table-wrapper">
+					<table>
+						<caption id="fabricator-flash-message-base-members">FabricatorFlashMessageBase&lt;TFabricator&gt; Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public long FabricatorId { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Reference ID of the target fabricator.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Verified { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional verified-firmware flag serialised when <code>IncludeVerifiedFlag</code> is <code>true</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected virtual bool IncludeVerifiedFlag</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">When <code>true</code>, writes and reads <code>Verified</code> after <code>FabricatorId</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected virtual bool IsFeatureEnabled</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether this firmware subsystem is currently enabled.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected virtual bool RequirePowerOn</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">When <code>true</code>, the server rejects flash requests if the fabricator is unpowered or switched off.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected FabricatorFlashMessageBase()</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Parameterless constructor required by LaunchPadBooster deserialisation.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected FabricatorFlashMessageBase(long fabricatorId, bool verified = false)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a flash sync message for <code>fabricatorId</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Serialize(RocketBinaryWriter writer)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Deserialize(RocketBinaryReader reader)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Process(long clientId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected virtual bool ValidateServerFlash(long clientId, TFabricator fabricator)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Validates server-side authority, distance, held disk, and optional device locks.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected abstract void OnPendingUnlock(long fabricatorId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Records an unlock received on a client before <code>fabricatorId</code> spawned.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected abstract void OnStartFlash(TFabricator fabricator, bool verified, bool broadcast)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Starts the firmware flash sequence on <code>fabricator</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="firmware-disk-match-delegate"><code>FirmwareDiskMatchDelegate</code></h2>
+				<p class="decl">public delegate bool FirmwareDiskMatchDelegate(DynamicThing disk, out string actionMessage, out bool verified) &middot; Stationeers.TradeKit &middot; src/Firmware/FabricatorFirmwarePatchRegistrar.cs</p>
+				<p>Resolves whether a held item <code>disk</code> can flash a fabricator, producing the action prompt label and verified-firmware flag.</p>
+			</section>
+			<section>
+				<h2 id="firmware-disk-prefab-helper"><code>FirmwareDiskPrefabHelper</code></h2>
+				<p class="decl">public static class FirmwareDiskPrefabHelper &middot; Stationeers.TradeKit &middot; src/Firmware/FirmwareDiskPrefabHelper.cs</p>
+				<p>Helper for cloning vanilla <code>ItemDataDisk</code> into tinted or custom-mesh firmware floppy prefabs.</p>
+				<div tabindex="0" role="region" aria-labelledby="firmware-disk-prefab-helper-members" class="table-wrapper">
+					<table>
+						<caption id="firmware-disk-prefab-helper-members">FirmwareDiskPrefabHelper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static DataDisk RegisterDisk( DataDisk source, string prefabName, string displayName, string description, ColorType swatch )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clones <code>source</code> into a tinted, non-craftable firmware disk prefab if not already present.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static DataDisk RegisterDisk( DataDisk source, string prefabName, string displayName, string description, Action&lt;DataDisk&gt; configure, bool craftable = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clones <code>source</code> into a registered firmware disk prefab with custom configuration (such as swatch tinting or custom mesh swapping) and optional craftable registration.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="held-disk-fabricator-flash-message-base"><code>HeldDiskFabricatorFlashMessageBase&lt;TFabricator&gt;</code></h2>
+				<p class="decl">public abstract class HeldDiskFabricatorFlashMessageBase&lt;TFabricator&gt; : FabricatorFlashMessageBase&lt;TFabricator&gt; where TFabricator : SimpleFabricatorBase &middot; Stationeers.TradeKit &middot; src/Firmware/HeldDiskFabricatorFlashMessageBase.cs</p>
+				<p><code>FabricatorFlashMessageBase&lt;TFabricator&gt;</code> specialisation that validates the requesting multiplayer client is alive, within reach, holding the required firmware disk prefab, and permitted by any extra server policy (such as handcuffs or MkII device locks).</p>
+				<div tabindex="0" role="region" aria-labelledby="held-disk-fabricator-flash-message-base-members" class="table-wrapper">
+					<table>
+						<caption id="held-disk-fabricator-flash-message-base-members">HeldDiskFabricatorFlashMessageBase&lt;TFabricator&gt; Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>protected virtual float MaxRangeMeters</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Maximum distance (metres) from the fabricator permitted for a flash request.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected HeldDiskFabricatorFlashMessageBase()</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Parameterless constructor required by LaunchPadBooster deserialisation.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected HeldDiskFabricatorFlashMessageBase(long fabricatorId, bool verified = false) : base(fabricatorId, verified)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a flash sync message for <code>fabricatorId</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected abstract string GetRequiredDiskPrefab(bool verified)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns the prefab name of the firmware disk the sender must be holding.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected virtual bool CanServerFlash(TFabricator fabricator, Human sender)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Optional extra server-side permission check (e.g. handcuffs or MkII device lock).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override bool ValidateServerFlash(long clientId, TFabricator fabricator)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Trade Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

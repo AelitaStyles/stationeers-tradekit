@@ -1,0 +1,17 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!--
+		Shared source-package import for Stationeers Trade Kit (custom trader registration &
+		cross-mod merging, licence-gated trader purchases, firmware disk prefabs, per-fabricator
+		firmware tracking, firmware flash messages, and fabricator patch registration).
+
+		Layered on top of Stationeers Mod Kit and Stationeers Prefab Kit.
+
+		Usage in your mod's .csproj:
+			<Import Project="../stationeers-modkit/StationeersModKit.props" />
+			<Import Project="../stationeers-prefabkit/StationeersPrefabKit.props" />
+			<Import Project="../stationeers-tradekit/StationeersTradeKit.props" />
+	-->
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)src/**/*.cs" LinkBase="StationeersTradeKit" />
+	</ItemGroup>
+</Project>

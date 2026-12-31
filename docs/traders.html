@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Traders | Stationeers Trade Kit</title>
+	<meta name="description" content="API reference for Traders in Stationeers Trade Kit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Trade Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./firmware.html">Firmware</a></li>
+					<li><a href="./traders.html" aria-current="page">Traders</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#trader-purchase-gate">TraderPurchaseGate</a></li>
+				<li><a href="#trader-purchase-gate-evaluator">TraderPurchaseGateEvaluator</a></li>
+				<li><a href="#trader-purchase-gate-rule">TraderPurchaseGateRule</a></li>
+				<li><a href="#trader-registration-helper">TraderRegistrationHelper</a></li>
+				<li><a href="#trader-registration-options">TraderRegistrationOptions</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Traders</h1>
+				<p class="lead">Public API types in Traders (5 types).</p>
+			</section>
+			<section>
+				<h2 id="trader-purchase-gate"><code>TraderPurchaseGate</code></h2>
+				<p class="decl">public static class TraderPurchaseGate &middot; Stationeers.TradeKit &middot; src/Traders/TraderPurchaseGate.cs</p>
+				<p>Shared Harmony gate for licence-restricted trader listings, driving both the client <code>TradeItem</code> disabled overlay and the authoritative server <code>TradeDataHelper.BuyItem</code> check.</p>
+				<div tabindex="0" role="region" aria-labelledby="trader-purchase-gate-members" class="table-wrapper">
+					<table>
+						<caption id="trader-purchase-gate-members">TraderPurchaseGate Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void Register(TraderPurchaseGateRule rule, Harmony harmony, ModLifecycle lifecycle = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers <code>rule</code>, pre-registers its rejection <code>LocGameString</code>, and lazily installs the shared Harmony hooks on <code>harmony</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void EnsureAllLocalizations()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Ensures localisation entries for all registered rules exist on both client and server.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Shutdown()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears registered rules on plugin teardown (Harmony unpatching is owned by the mod&#39;s Harmony instance).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="trader-purchase-gate-evaluator"><code>TraderPurchaseGateEvaluator</code></h2>
+				<p class="decl">public static class TraderPurchaseGateEvaluator &middot; Stationeers.TradeKit &middot; src/Traders/TraderPurchaseGateEvaluator.cs</p>
+				<p>Pure rule evaluation helper for <code>TraderPurchaseGate</code> matching trader IDs and item prefab predicates without Unity or Harmony dependencies.</p>
+				<div tabindex="0" role="region" aria-labelledby="trader-purchase-gate-evaluator-members" class="table-wrapper">
+					<table>
+						<caption id="trader-purchase-gate-evaluator-members">TraderPurchaseGateEvaluator Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static bool ShouldBlockPurchase( string ruleTraderId, Func&lt;string, bool&gt; requiresGate, string traderId, string prefabName, bool hasClearance )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> when a purchase of <code>prefabName</code> from <code>traderId</code> matches <code>ruleTraderId</code> + <code>requiresGate</code> and <code>hasClearance</code> is <code>false</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="trader-purchase-gate-rule"><code>TraderPurchaseGateRule</code></h2>
+				<p class="decl">public sealed class TraderPurchaseGateRule &middot; Stationeers.TradeKit &middot; src/Traders/TraderPurchaseGate.cs</p>
+				<p>Declarative purchase-gating rule restricting selected listings at a specific trader behind a custom licence or clearance check.</p>
+				<div tabindex="0" role="region" aria-labelledby="trader-purchase-gate-rule-members" class="table-wrapper">
+					<table>
+						<caption id="trader-purchase-gate-rule-members">TraderPurchaseGateRule Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string TraderId { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Target <code>TraderData.Id</code> guarded by this rule.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ErrorLocalizationKey { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Localisation key registered for rejected server purchases.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ErrorLabel { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">User-facing disabled overlay and server rejection label (e.g. <code>SECURITY LICENCE REQUIRED</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;string, bool&gt; RequiresGate { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional predicate deciding whether a specific item prefab requires clearance (defaults to all listings).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;Human, bool&gt; HasClearance { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Predicate checking whether <code>buyer</code> holds the required clearance.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="trader-registration-helper"><code>TraderRegistrationHelper</code></h2>
+				<p class="decl">public static class TraderRegistrationHelper &middot; Stationeers.TradeKit &middot; src/Traders/TraderRegistrationHelper.cs</p>
+				<p>Idempotent builder, registration, and cross-mod merge helper for custom Stationeers <code>TraderData</code> entries without XML boilerplate or <code>DataCollection.Get</code> traps.</p>
+				<div tabindex="0" role="region" aria-labelledby="trader-registration-helper-members" class="table-wrapper">
+					<table>
+						<caption id="trader-registration-helper-members">TraderRegistrationHelper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public const string SharedSmugglerTraderId = &quot;CozyContrabandSmuggler&quot;</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Canonical <code>TraderData.Id</code> shared by mods contributing to the Unregistered Vessel smuggler.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TraderData FindById(string traderId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns the registered <code>TraderData</code> matching <code>traderId</code>, or <code>null</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsRegistered(string traderId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> if a <code>TraderData</code> with <code>traderId</code> is already registered.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static SellData CreateSell( string prefabName, float value, int minStock, int maxStockExclusive, float chance = 1f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Builds a <code>SellData</code> entry for a single item prefab with credit price, stock range, and appearance chance.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool EnsureRegistered(TraderRegistrationOptions options)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers a custom trader described by <code>options</code> if not already present.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool EnsureRegistered( string traderId, IReadOnlyList&lt;string&gt; slotTypes, IReadOnlyList&lt;string&gt; names, IReadOnlyList&lt;SellData&gt; sells, IReadOnlyList&lt;string&gt; vanillaBuyIds = null, ShuttleVariant shuttleVariant = ShuttleVariant.None, Action&lt;string&gt; logInfo = null, Action&lt;string&gt; logError = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers a custom <code>TraderData</code> into <code>TraderData.AllTraderData</code> if not already present, silently skipping any vanilla <code>vanillaBuyIds</code> not loaded in <code>DataCollection</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool EnsureRegisteredOrMerge(TraderRegistrationOptions options)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers a custom trader described by <code>options</code> or merges into an existing one.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool EnsureRegisteredOrMerge( string traderId, IReadOnlyList&lt;string&gt; slotTypes, IReadOnlyList&lt;string&gt; names, IReadOnlyList&lt;SellData&gt; sells, IReadOnlyList&lt;string&gt; vanillaBuyIds = null, ShuttleVariant shuttleVariant = ShuttleVariant.None, Action&lt;string&gt; logInfo = null, Action&lt;string&gt; logError = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers <code>traderId</code> if absent, or merges any non-duplicate sells, buys, slot types, and names into the existing <code>TraderData</code> regardless of mod load order.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="trader-registration-options"><code>TraderRegistrationOptions</code></h2>
+				<p class="decl">public sealed class TraderRegistrationOptions &middot; Stationeers.TradeKit &middot; src/Traders/TraderRegistrationHelper.cs</p>
+				<p>Declarative registration options for <code>TraderRegistrationHelper</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="trader-registration-options-members" class="table-wrapper">
+					<table>
+						<caption id="trader-registration-options-members">TraderRegistrationOptions Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string TraderId { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Unique <code>TraderData.Id</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public IReadOnlyList&lt;string&gt; SlotTypes { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Landing pad / slot type identifiers accepted by this trader.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public IReadOnlyList&lt;string&gt; Names { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Localisation keys or display names for the trader.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public IReadOnlyList&lt;SellData&gt; Sells { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Items offered for sale by the trader.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public IReadOnlyList&lt;string&gt; VanillaBuyIds { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional vanilla <code>BuyData</code> IDs to attach if loaded.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ShuttleVariant ShuttleVariant { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Shuttle visual variant for the trader.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; LogInfo { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional info logger.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; LogError { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional error logger.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Trade Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

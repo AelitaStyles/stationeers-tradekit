@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Overview | Stationeers Trade Kit</title>
+	<meta name="description" content="Shared source-only library for Stationeers mods adding custom orbital traders, licence-gated purchases, firmware floppy disks, and per-fabricator firmware unlock systems.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Trade Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html" aria-current="page">Overview</a></li>
+					<li><a href="./firmware.html">Firmware</a></li>
+					<li><a href="./traders.html">Traders</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#api-modules">API modules</a></li>
+				<li><a href="#features">Features</a></li>
+				<li><a href="#usage">Usage</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Stationeers Trade Kit</h1>
+				<p class="lead">Shared source-only library for Stationeers mods adding custom orbital traders, licence-gated purchases, firmware floppy disks, and per-fabricator firmware unlock systems.</p>
+			</section>
+			<section>
+				<h2 id="api-modules">API modules</h2>
+				<div tabindex="0" role="region" aria-labelledby="modules-caption" class="table-wrapper">
+					<table>
+						<caption id="modules-caption">Public types in Stationeers Trade Kit</caption>
+						<thead><tr><th scope="col">Module</th><th scope="col">Type</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#diegetic-firmware-upload-bridge"><code>DiegeticFirmwareUploadBridge</code></a></td>
+								<td data-label="Summary">Soft-dependency reflection bridge to <code>DelightfulDiegetics.Api.DiegeticFabricatorApi</code> for triggering clean Verified or glitchy Unverified firmware-upload monitor overlays.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#fabricator-firmware-helper"><code>FabricatorFirmwareHelper</code></a></td>
+								<td data-label="Summary">Shared recipe-filtering and flash-interaction helpers for firmware-gated fabricators.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#fabricator-firmware-patch-binding"><code>FabricatorFirmwarePatchBinding&lt;TFabricator&gt;</code></a></td>
+								<td data-label="Summary">Declarative firmware-gating binding for a concrete <code>SimpleFabricatorBase</code> subclass.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#fabricator-firmware-patch-registrar"><code>FabricatorFirmwarePatchRegistrar</code></a></td>
+								<td data-label="Summary">Shared Harmony patch registrar for firmware-gated fabricators, installing shared <code>Thing</code> and <code>SimpleFabricatorBase</code> hooks once per mod and per-subclass <code>RefreshDynamicThings</code> hooks.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#fabricator-firmware-tracker"><code>FabricatorFirmwareTracker&lt;TFabricator&gt;</code></a></td>
+								<td data-label="Summary">Tracks per-fabricator firmware unlock state, active flash sequences (with optional Delightful Diegetics monitor overlay), <code>ThingSaveData.States</code> persistence, and multiplayer join snapshots for a <code>SimpleFabricatorBase</code> type.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#fabricator-flash-message-base"><code>FabricatorFlashMessageBase&lt;TFabricator&gt;</code></a></td>
+								<td data-label="Summary">Shared <code>INetworkMessage</code> base for firmware flash synchronisation on a <code>SimpleFabricatorBase</code>, preserving optional <code>Verified</code> wire framing, client pending-unlock recording, and server-side power + validation gating.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#firmware-disk-match-delegate"><code>FirmwareDiskMatchDelegate</code></a></td>
+								<td data-label="Summary">Resolves whether a held item <code>disk</code> can flash a fabricator, producing the action prompt label and verified-firmware flag.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#firmware-disk-prefab-helper"><code>FirmwareDiskPrefabHelper</code></a></td>
+								<td data-label="Summary">Helper for cloning vanilla <code>ItemDataDisk</code> into tinted or custom-mesh firmware floppy prefabs.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./firmware.html">Firmware</a></td>
+								<td data-label="Type"><a href="./firmware.html#held-disk-fabricator-flash-message-base"><code>HeldDiskFabricatorFlashMessageBase&lt;TFabricator&gt;</code></a></td>
+								<td data-label="Summary"><code>FabricatorFlashMessageBase&lt;TFabricator&gt;</code> specialisation that validates the requesting multiplayer client is alive, within reach, holding the required firmware disk prefab, and permitted by any extra server policy (such as handcuffs or MkII device locks).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./traders.html">Traders</a></td>
+								<td data-label="Type"><a href="./traders.html#trader-purchase-gate"><code>TraderPurchaseGate</code></a></td>
+								<td data-label="Summary">Shared Harmony gate for licence-restricted trader listings, driving both the client <code>TradeItem</code> disabled overlay and the authoritative server <code>TradeDataHelper.BuyItem</code> check.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./traders.html">Traders</a></td>
+								<td data-label="Type"><a href="./traders.html#trader-purchase-gate-evaluator"><code>TraderPurchaseGateEvaluator</code></a></td>
+								<td data-label="Summary">Pure rule evaluation helper for <code>TraderPurchaseGate</code> matching trader IDs and item prefab predicates without Unity or Harmony dependencies.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./traders.html">Traders</a></td>
+								<td data-label="Type"><a href="./traders.html#trader-purchase-gate-rule"><code>TraderPurchaseGateRule</code></a></td>
+								<td data-label="Summary">Declarative purchase-gating rule restricting selected listings at a specific trader behind a custom licence or clearance check.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./traders.html">Traders</a></td>
+								<td data-label="Type"><a href="./traders.html#trader-registration-helper"><code>TraderRegistrationHelper</code></a></td>
+								<td data-label="Summary">Idempotent builder, registration, and cross-mod merge helper for custom Stationeers <code>TraderData</code> entries without XML boilerplate or <code>DataCollection.Get</code> traps.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./traders.html">Traders</a></td>
+								<td data-label="Type"><a href="./traders.html#trader-registration-options"><code>TraderRegistrationOptions</code></a></td>
+								<td data-label="Summary">Declarative registration options for <code>TraderRegistrationHelper</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="features">Features</h2>
+				<ul>
+					<li><code>TraderRegistrationHelper</code> and <code>TraderRegistrationOptions</code>: Idempotent trader creation and cross-mod merge support (<code>SharedSmugglerTraderId</code>).</li>
+					<li><code>TraderPurchaseGate</code>: Declarative Trader UI overlay and authoritative server purchase gating behind custom licences or clearances.</li>
+					<li><code>FirmwareDiskPrefabHelper</code>: Clones vanilla <code>ItemDataDisk</code> into tinted or custom-mesh firmware floppy prefabs.</li>
+					<li><code>FabricatorFirmwareTracker&lt;TFabricator&gt;</code> and <code>FabricatorFirmwareHelper</code>: Per-fabricator unlock persistence, flashing deadlines, join snapshots, and recipe filtering.</li>
+					<li><code>DiegeticFirmwareUploadBridge</code>: Soft-dependency bridge to Delightful Diegetics&#39; firmware-upload monitor overlay.</li>
+					<li><code>FabricatorFlashMessageBase&lt;TFabricator&gt;</code>: Shared <code>INetworkMessage</code> base with server range, power, held-disk, and authorisation validation.</li>
+					<li><code>FabricatorFirmwarePatchRegistrar&lt;TFabricator&gt;</code>: Shared Harmony hook registrar for fabricator recipe gating, disk-attack flashing, save/load, and destroy cleanup.</li>
+				</ul>
+				<h2 id="usage">Usage</h2>
+				<p>Import <code>StationeersModKit.props</code>, <code>StationeersPrefabKit.props</code>, and <code>StationeersTradeKit.props</code> in your mod <code>.csproj</code>.</p>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Trade Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>
